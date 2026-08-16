@@ -12,5 +12,9 @@ export function postFilter({ data }: CollectionEntry<"posts">) {
   const isPublishTimePassed =
     Date.now() >
     new Date(data.pubDatetime).getTime() - config.posts.scheduledPostMargin;
-  return !data.draft && (import.meta.env.DEV || isPublishTimePassed);
+  return (
+    !data.draft &&
+    !data.passwordProtected &&
+    (import.meta.env.DEV || isPublishTimePassed)
+  );
 }

@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Main from "@/components/Main.astro";
+import Card from "@/components/Card.astro";
+import Footer from "@/components/Footer.astro";
+import PasswordGate from "@/components/PasswordGate.astro";
+import config from "@/config";
+
+// Collect all password-protected, non-draft posts, sorted newest first
+const allPosts = await getCollection("posts");
+const vaultPosts = allPosts
+  .filter(p => p.data.passwordProtected && !p.data.draft)
+  .sort(
+    (a, b) =>
+      new Date(b.data.modDatetime ?? b.data.pubDatetime).getTime() -
+      new Date(a.data.modDatetime ?? a.data.pubDatetime).getTime()
+  );
+---
+
+<Layout title={`Vault | ${config.site.title}`} description="Private posts, accessible only to me.">
+  <Header />
+
+  <PasswordGate>
+    <Main pageTitle="Vault" pageDesc={`${vaultPosts.length} private post${vaultPosts.length === 1 ? "" : "s"}`}>
+      {vaultPosts.length === 0 ? (
+        <p class="text-muted-foreground italic">No private posts yet. Add <code>passwordProtected: true</code> to a post's frontmatter.</p>
+      ) : (
+        <ul>
+          {vaultPosts.map(post => <Card {...post} />)}
+        </ul>
+      )}
+    </Main>
+  </PasswordGate>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,98 @@
+---
+type Props = {
+  caption?: string;
+};
+
+const {
+  caption = "Bennett's recipe: compute forward (garbage accumulates), then run the same gates backward to restore ancilla bits to zero — deferring erasure until the final readout.",
+} = Astro.props;
+---
+
+<figure class="bennett-figure not-prose my-8">
+  <svg
+    viewBox="0 0 560 288"
+    role="img"
+    aria-labelledby="bennett-title bennett-desc"
+    class="bennett-figure__svg"
+  >
+    <title id="bennett-title">Bennett Uncomputation Pipeline</title>
+    <desc id="bennett-desc">
+      Four stages of Bennett uncomputation: initialize ancilla bits to zero,
+      forward computation producing garbage, reverse pass clearing garbage,
+      and final result with clean ancilla.
+    </desc>
+
+    <!-- Stage 1: Init -->
+    <text x="70" y="28" text-anchor="middle" class="bennett-figure__stage-label">1. Init</text>
+    <rect x="16" y="40" width="108" height="124" rx="8" class="bennett-figure__box" />
+    <rect x="32" y="60" width="36" height="28" rx="4" class="bennett-figure__bit" />
+    <text x="50" y="79" text-anchor="middle" class="bennett-figure__bit-text">in</text>
+    <rect x="76" y="60" width="36" height="28" rx="4" class="bennett-figure__bit bennett-figure__bit--ancilla" />
+    <text x="94" y="79" text-anchor="middle" class="bennett-figure__bit-text">0</text>
+    <text x="70" y="116" text-anchor="middle" class="bennett-figure__sub">input</text>
+    <text x="70" y="132" text-anchor="middle" class="bennett-figure__sub">+ clean scratch space</text>
+
+    <!-- Arrow 1 -->
+    <line x1="130" y1="90" x2="158" y2="90" class="bennett-figure__arrow" marker-end="url(#bennett-arrow)" />
+    <text x="144" y="80" text-anchor="middle" class="bennett-figure__arrow-label">compute</text>
+
+    <!-- Stage 2: Forward -->
+    <text x="220" y="28" text-anchor="middle" class="bennett-figure__stage-label">2. Forward</text>
+    <rect x="162" y="40" width="116" height="124" rx="8" class="bennett-figure__box bennett-figure__box--forward" />
+    <rect x="178" y="58" width="36" height="28" rx="4" class="bennett-figure__bit bennett-figure__bit--result" />
+    <text x="196" y="77" text-anchor="middle" class="bennett-figure__bit-text">ans</text>
+    <rect x="178" y="94" width="80" height="28" rx="4" class="bennett-figure__bit bennett-figure__bit--garbage" />
+    <text x="218" y="113" text-anchor="middle" class="bennett-figure__bit-text">garbage…</text>
+    <text x="220" y="140" text-anchor="middle" class="bennett-figure__sub">answer + leftover</text>
+    <text x="220" y="156" text-anchor="middle" class="bennett-figure__sub">scratch bits</text>
+
+    <!-- Arrow 2 -->
+    <line x1="284" y1="90" x2="312" y2="90" class="bennett-figure__arrow" marker-end="url(#bennett-arrow)" />
+    <text x="298" y="80" text-anchor="middle" class="bennett-figure__arrow-label">uncompute</text>
+
+    <!-- Stage 3: Reverse — arc removed, ↺ symbol used instead -->
+    <text x="374" y="28" text-anchor="middle" class="bennett-figure__stage-label">3. Reverse</text>
+    <rect x="316" y="40" width="116" height="124" rx="8" class="bennett-figure__box bennett-figure__box--reverse" />
+    <rect x="332" y="58" width="36" height="28" rx="4" class="bennett-figure__bit bennett-figure__bit--result" />
+    <text x="350" y="77" text-anchor="middle" class="bennett-figure__bit-text">ans</text>
+    <rect x="376" y="58" width="36" height="28" rx="4" class="bennett-figure__bit bennett-figure__bit--ancilla" />
+    <text x="394" y="77" text-anchor="middle" class="bennett-figure__bit-text">0</text>
+    <text x="374" y="110" text-anchor="middle" class="bennett-figure__reverse-symbol">↺</text>
+    <text x="374" y="132" text-anchor="middle" class="bennett-figure__sub">same gates,</text>
+    <text x="374" y="148" text-anchor="middle" class="bennett-figure__sub">run backward</text>
+
+    <!-- Arrow 3 -->
+    <line x1="438" y1="90" x2="466" y2="90" class="bennett-figure__arrow" marker-end="url(#bennett-arrow)" />
+    <text x="452" y="80" text-anchor="middle" class="bennett-figure__arrow-label">readout</text>
+
+    <!-- Stage 4: Output — heat arrow and measurement label separated -->
+    <text x="510" y="28" text-anchor="middle" class="bennett-figure__stage-label">4. Output</text>
+    <rect x="470" y="40" width="74" height="124" rx="8" class="bennett-figure__box bennett-figure__box--output" />
+    <rect x="486" y="58" width="42" height="36" rx="4" class="bennett-figure__bit bennett-figure__bit--result" />
+    <text x="507" y="82" text-anchor="middle" class="bennett-figure__bit-text">ans</text>
+    <text x="507" y="112" text-anchor="middle" class="bennett-figure__sub">measurement</text>
+    <line x1="507" y1="120" x2="507" y2="148" class="bennett-figure__heat-line" marker-end="url(#bennett-heat)" />
+    <text x="520" y="140" class="bennett-figure__heat-label">heat</text>
+
+    <!-- Bottom tradeoff bar -->
+    <rect x="40" y="180" width="480" height="72" rx="8" class="bennett-figure__tradeoff" />
+    <text x="280" y="204" text-anchor="middle" class="bennett-figure__tradeoff-title">Where you pay</text>
+    <text x="120" y="230" text-anchor="middle" class="bennett-figure__tradeoff-item">Forward: memory ↑</text>
+    <text x="280" y="230" text-anchor="middle" class="bennett-figure__tradeoff-item">Reverse: compute ×2</text>
+    <text x="440" y="230" text-anchor="middle" class="bennett-figure__tradeoff-item bennett-figure__tradeoff-item--heat">Readout: heat (Landauer)</text>
+
+    <defs>
+      <marker id="bennett-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M 0 0 L 8 4 L 0 8 Z" class="bennett-figure__arrow-head" />
+      </marker>
+      <marker id="bennett-arrow-reverse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M 0 0 L 8 4 L 0 8 Z" class="bennett-figure__arrow-head" />
+      </marker>
+      <marker id="bennett-heat" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M 0 0 L 8 4 L 0 8 Z" class="bennett-figure__heat-head" />
+      </marker>
+    </defs>
+  </svg>
+
+  {caption && <figcaption class="bennett-figure__caption">{caption}</figcaption>}
+</figure>

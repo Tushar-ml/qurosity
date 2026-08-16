@@ -23,6 +23,7 @@ const posts = defineCollection({
       timezone: z.string().optional(),
       series: z.string().optional(),
       seriesPart: z.number().int().positive().optional(),
+      passwordProtected: z.boolean().optional(),
     }),
 });
 

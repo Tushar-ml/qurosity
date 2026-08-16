@@ -327,6 +327,17 @@
     @apply text-muted-foreground border-border m-0 border-t px-4 py-3 text-center text-sm leading-snug;
   }
 
+  .landauer-wall-figure__grid {
+    stroke: var(--border);
+    stroke-width: 0.75;
+    opacity: 0.5;
+  }
+
+  .landauer-wall-figure__bar-xlabel {
+    @apply fill-muted-foreground;
+    font: 11px var(--font-app), system-ui, sans-serif;
+  }
+
   /* ===== Series Widget ===== */
   .series-widget {
     @apply border-border bg-muted/30 rounded-lg border overflow-hidden;
@@ -739,6 +750,364 @@
   }
 
   .phys-sim-figure__caption {
+    @apply text-muted-foreground border-border m-0 border-t px-4 py-3 text-center text-sm leading-snug;
+  }
+
+  /* ===== Gate Compare Figure (Part 3) ===== */
+  .gate-compare-figure {
+    @apply border-border bg-muted/30 overflow-hidden rounded-lg border;
+  }
+
+  .gate-compare-figure__svg {
+    @apply mx-auto block w-full max-w-2xl px-4 pt-4;
+  }
+
+  .gate-compare-figure__panel {
+    fill: color-mix(in srgb, var(--muted) 40%, var(--background));
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+
+  .gate-compare-figure__panel--reversible {
+    fill: color-mix(in srgb, var(--accent) 8%, var(--muted));
+    stroke: color-mix(in srgb, var(--accent) 40%, var(--border));
+  }
+
+  .gate-compare-figure__panel-title {
+    @apply fill-foreground;
+    font: 700 12px var(--font-app), system-ui, sans-serif;
+  }
+
+  .gate-compare-figure__bit {
+    fill: color-mix(in srgb, var(--muted) 60%, var(--background));
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+
+  .gate-compare-figure__bit--out {
+    fill: color-mix(in srgb, var(--accent) 15%, var(--muted));
+    stroke: color-mix(in srgb, var(--accent) 40%, var(--border));
+  }
+
+  .gate-compare-figure__bit--kept {
+    fill: color-mix(in srgb, var(--accent) 12%, var(--muted));
+    stroke: color-mix(in srgb, var(--accent) 35%, var(--border));
+  }
+
+  .gate-compare-figure__bit-label {
+    @apply fill-foreground;
+    font: 600 12px var(--font-app), system-ui, sans-serif;
+  }
+
+  .gate-compare-figure__gate {
+    stroke-width: 1.5;
+  }
+
+  .gate-compare-figure__gate--irreversible {
+    fill: color-mix(in srgb, var(--muted) 50%, var(--background));
+    stroke: var(--border);
+  }
+
+  .gate-compare-figure__gate--reversible {
+    fill: color-mix(in srgb, var(--accent) 15%, var(--muted));
+    stroke: color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
+
+  .gate-compare-figure__gate-label {
+    @apply fill-foreground;
+    font: 700 11px var(--font-app), system-ui, sans-serif;
+  }
+
+  .gate-compare-figure__gate-sublabel {
+    @apply fill-muted-foreground;
+    font: 9px var(--font-app), system-ui, sans-serif;
+  }
+
+  .gate-compare-figure__wire {
+    stroke: var(--muted-foreground);
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  .gate-compare-figure__note {
+    @apply fill-muted-foreground;
+    font: 10px var(--font-app), system-ui, sans-serif;
+  }
+
+  .gate-compare-figure__note--warn {
+    @apply fill-accent;
+    font-weight: 600;
+  }
+
+  .gate-compare-figure__note--good {
+    fill: color-mix(in srgb, var(--accent) 80%, var(--foreground));
+    font-weight: 600;
+  }
+
+  .gate-compare-figure__heat-line {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
+    fill: none;
+  }
+
+  .gate-compare-figure__heat-label {
+    @apply fill-accent;
+    font: 600 10px var(--font-app), system-ui, sans-serif;
+  }
+
+  .gate-compare-figure__heat-head {
+    fill: var(--accent);
+  }
+
+  .gate-compare-figure__caption {
+    @apply text-muted-foreground border-border m-0 border-t px-4 py-3 text-center text-sm leading-snug;
+  }
+
+  /* ===== Bennett Uncomputation Figure (Part 3) ===== */
+  .bennett-figure {
+    @apply border-border bg-muted/30 overflow-hidden rounded-lg border;
+  }
+
+  .bennett-figure__svg {
+    @apply mx-auto block w-full max-w-2xl px-4 pt-4;
+  }
+
+  .bennett-figure__stage-label {
+    @apply fill-muted-foreground;
+    font: 600 10px var(--font-app), system-ui, sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .bennett-figure__box {
+    fill: color-mix(in srgb, var(--muted) 40%, var(--background));
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+
+  .bennett-figure__box--forward {
+    fill: color-mix(in srgb, var(--accent) 6%, var(--muted));
+  }
+
+  .bennett-figure__box--reverse {
+    fill: color-mix(in srgb, var(--muted) 55%, var(--background));
+  }
+
+  .bennett-figure__box--output {
+    fill: color-mix(in srgb, var(--accent) 10%, var(--muted));
+    stroke: color-mix(in srgb, var(--accent) 35%, var(--border));
+  }
+
+  .bennett-figure__bit {
+    fill: color-mix(in srgb, var(--muted) 60%, var(--background));
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  .bennett-figure__bit--ancilla {
+    fill: color-mix(in srgb, var(--muted) 45%, var(--background));
+    stroke: var(--border);
+    stroke-dasharray: 3 2;
+  }
+
+  .bennett-figure__bit--garbage {
+    fill: color-mix(in srgb, var(--accent) 18%, var(--muted));
+    stroke: color-mix(in srgb, var(--accent) 40%, var(--border));
+  }
+
+  .bennett-figure__bit--result {
+    fill: color-mix(in srgb, var(--accent) 22%, var(--muted));
+    stroke: color-mix(in srgb, var(--accent) 50%, var(--border));
+  }
+
+  .bennett-figure__bit-text {
+    @apply fill-foreground;
+    font: 600 11px var(--font-app), system-ui, sans-serif;
+  }
+
+  .bennett-figure__sub {
+    @apply fill-muted-foreground;
+    font: 9px var(--font-app), system-ui, sans-serif;
+  }
+
+  .bennett-figure__reverse-symbol {
+    @apply fill-muted-foreground;
+    font: bold 22px var(--font-app), system-ui, sans-serif;
+  }
+
+  .bennett-figure__arrow {
+    stroke: var(--muted-foreground);
+    stroke-width: 2;
+    fill: none;
+  }
+
+  .bennett-figure__arrow-label {
+    @apply fill-muted-foreground;
+    font: 9px var(--font-app), system-ui, sans-serif;
+  }
+
+  .bennett-figure__arrow-head {
+    fill: var(--muted-foreground);
+  }
+
+  .bennett-figure__reverse-arc {
+    stroke: var(--muted-foreground);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+    fill: none;
+  }
+
+  .bennett-figure__heat-line {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
+    fill: none;
+  }
+
+  .bennett-figure__heat-label {
+    @apply fill-accent;
+    font: 600 9px var(--font-app), system-ui, sans-serif;
+  }
+
+  .bennett-figure__heat-head {
+    fill: var(--accent);
+  }
+
+  .bennett-figure__tradeoff {
+    fill: color-mix(in srgb, var(--muted) 30%, var(--background));
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  .bennett-figure__tradeoff-title {
+    @apply fill-foreground;
+    font: 600 11px var(--font-app), system-ui, sans-serif;
+  }
+
+  .bennett-figure__tradeoff-item {
+    @apply fill-muted-foreground;
+    font: 10px var(--font-app), system-ui, sans-serif;
+  }
+
+  .bennett-figure__tradeoff-item--heat {
+    @apply fill-accent;
+    font-weight: 600;
+  }
+
+  .bennett-figure__caption {
+    @apply text-muted-foreground border-border m-0 border-t px-4 py-3 text-center text-sm leading-snug;
+  }
+
+  /* ===== RevNet Tradeoff Figure (Part 3) ===== */
+  .revnet-figure {
+    @apply border-border bg-muted/30 overflow-hidden rounded-lg border;
+  }
+
+  .revnet-figure__svg {
+    @apply mx-auto block w-full max-w-2xl px-4 pt-4;
+  }
+
+  .revnet-figure__row-label {
+    @apply fill-foreground;
+    font: 700 12px var(--font-app), system-ui, sans-serif;
+  }
+
+  .revnet-figure__panel {
+    fill: color-mix(in srgb, var(--muted) 35%, var(--background));
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+
+  .revnet-figure__panel--revnet {
+    fill: color-mix(in srgb, var(--accent) 6%, var(--muted));
+    stroke: color-mix(in srgb, var(--accent) 30%, var(--border));
+  }
+
+  .revnet-figure__pass-label {
+    @apply fill-muted-foreground;
+    font: 10px var(--font-app), system-ui, sans-serif;
+  }
+
+  .revnet-figure__layer {
+    fill: color-mix(in srgb, var(--accent) 15%, var(--muted));
+    stroke: color-mix(in srgb, var(--accent) 40%, var(--border));
+    stroke-width: 1;
+  }
+
+  .revnet-figure__layer--faded {
+    fill: color-mix(in srgb, var(--muted) 50%, var(--background));
+    stroke: var(--border);
+    opacity: 0.55;
+  }
+
+  .revnet-figure__layer--out {
+    fill: color-mix(in srgb, var(--accent) 25%, var(--muted));
+    stroke: color-mix(in srgb, var(--accent) 55%, var(--border));
+  }
+
+  .revnet-figure__layer-text {
+    @apply fill-foreground;
+    font: 600 12px var(--font-app), system-ui, sans-serif;
+  }
+
+  .revnet-figure__wire {
+    stroke: var(--muted-foreground);
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  .revnet-figure__memory {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  .revnet-figure__memory--full {
+    fill: color-mix(in srgb, var(--accent) 20%, var(--muted));
+    stroke: color-mix(in srgb, var(--accent) 35%, var(--border));
+  }
+
+  .revnet-figure__memory--small {
+    fill: color-mix(in srgb, var(--muted) 50%, var(--background));
+  }
+
+  .revnet-figure__memory-text {
+    @apply fill-foreground;
+    font: 10px var(--font-app), system-ui, sans-serif;
+  }
+
+  .revnet-figure__cost {
+    @apply fill-muted-foreground;
+    font: 600 10px var(--font-app), system-ui, sans-serif;
+  }
+
+  .revnet-figure__cost--high {
+    @apply fill-accent;
+  }
+
+  .revnet-figure__recompute {
+    @apply fill-accent;
+    font: 600 10px var(--font-app), system-ui, sans-serif;
+  }
+
+  .revnet-figure__recompute-arc {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+    fill: none;
+  }
+
+  .revnet-figure__arrow-head {
+    fill: var(--accent);
+  }
+
+  .revnet-figure__footnote {
+    @apply fill-muted-foreground;
+    font: 10px var(--font-app), system-ui, sans-serif;
+    font-style: italic;
+  }
+
+  .revnet-figure__caption {
     @apply text-muted-foreground border-border m-0 border-t px-4 py-3 text-center text-sm leading-snug;
   }
 }

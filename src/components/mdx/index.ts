@@ -6,6 +6,9 @@ import BitErasureFigure from "./BitErasureFigure.astro";
 import MaxwellsDemonFigure from "./MaxwellsDemonFigure.astro";
 import ChurchTuringThesisFigure from "./ChurchTuringThesisFigure.astro";
 import PhysicalSimulationFigure from "./PhysicalSimulationFigure.astro";
+import IrreversibleVsReversibleGateFigure from "./IrreversibleVsReversibleGateFigure.astro";
+import BennettUncomputationFigure from "./BennettUncomputationFigure.astro";
+import RevNetTradeoffFigure from "./RevNetTradeoffFigure.astro";
 
 export const mdxComponents = {
   EquationSteps,
@@ -16,4 +19,7 @@ export const mdxComponents = {
   MaxwellsDemonFigure,
   ChurchTuringThesisFigure,
   PhysicalSimulationFigure,
+  IrreversibleVsReversibleGateFigure,
+  BennettUncomputationFigure,
+  RevNetTradeoffFigure,
 };

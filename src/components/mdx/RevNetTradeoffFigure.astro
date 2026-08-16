@@ -1,0 +1,87 @@
+---
+type Props = {
+  caption?: string;
+};
+
+const {
+  caption = "Standard networks store every activation for the backward pass. Reversible ResNets keep only coupled outputs and recompute discarded activations — Bennett's memory-for-compute trade in software.",
+} = Astro.props;
+---
+
+<figure class="revnet-figure not-prose my-8">
+  <svg
+    viewBox="0 0 560 302"
+    role="img"
+    aria-labelledby="revnet-title revnet-desc"
+    class="revnet-figure__svg"
+  >
+    <title id="revnet-title">Standard vs Reversible Neural Network Memory</title>
+    <desc id="revnet-desc">
+      Comparison of a standard neural network storing all layer activations versus
+      a reversible ResNet that stores only coupled outputs and recomputes activations
+      during the backward pass.
+    </desc>
+
+    <!-- Standard NN row -->
+    <text x="24" y="32" class="revnet-figure__row-label">Standard NN</text>
+    <rect x="16" y="44" width="528" height="96" rx="8" class="revnet-figure__panel" />
+
+    <!-- Forward pass layers -->
+    <text x="40" y="68" class="revnet-figure__pass-label">forward →</text>
+    <rect x="100" y="56" width="48" height="36" rx="4" class="revnet-figure__layer" />
+    <text x="124" y="79" text-anchor="middle" class="revnet-figure__layer-text">x₁</text>
+    <line x1="148" y1="74" x2="168" y2="74" class="revnet-figure__wire" marker-end="url(#revnet-arrow)" />
+    <rect x="168" y="56" width="48" height="36" rx="4" class="revnet-figure__layer" />
+    <text x="192" y="79" text-anchor="middle" class="revnet-figure__layer-text">x₂</text>
+    <line x1="216" y1="74" x2="236" y2="74" class="revnet-figure__wire" marker-end="url(#revnet-arrow)" />
+    <rect x="236" y="56" width="48" height="36" rx="4" class="revnet-figure__layer" />
+    <text x="260" y="79" text-anchor="middle" class="revnet-figure__layer-text">x₃</text>
+    <line x1="284" y1="74" x2="304" y2="74" class="revnet-figure__wire" marker-end="url(#revnet-arrow)" />
+    <rect x="304" y="56" width="48" height="36" rx="4" class="revnet-figure__layer revnet-figure__layer--out" />
+    <text x="328" y="79" text-anchor="middle" class="revnet-figure__layer-text">y</text>
+
+    <!-- Memory store -->
+    <text x="40" y="118" class="revnet-figure__pass-label">memory</text>
+    <rect x="100" y="104" width="252" height="24" rx="4" class="revnet-figure__memory revnet-figure__memory--full" />
+    <text x="226" y="120" text-anchor="middle" class="revnet-figure__memory-text">store x₁, x₂, x₃ for backward pass</text>
+    <text x="400" y="118" class="revnet-figure__cost revnet-figure__cost--high">RAM: high</text>
+
+    <!-- RevNet row -->
+    <text x="24" y="168" class="revnet-figure__row-label">RevNet</text>
+    <rect x="16" y="180" width="528" height="116" rx="8" class="revnet-figure__panel revnet-figure__panel--revnet" />
+
+    <!-- Forward pass (intermediate layers faded = not stored) -->
+    <text x="40" y="204" class="revnet-figure__pass-label">forward →</text>
+    <rect x="100" y="192" width="48" height="36" rx="4" class="revnet-figure__layer revnet-figure__layer--faded" />
+    <text x="124" y="215" text-anchor="middle" class="revnet-figure__layer-text">x₁</text>
+    <line x1="148" y1="210" x2="168" y2="210" class="revnet-figure__wire" marker-end="url(#revnet-arrow)" />
+    <rect x="168" y="192" width="48" height="36" rx="4" class="revnet-figure__layer revnet-figure__layer--faded" />
+    <text x="192" y="215" text-anchor="middle" class="revnet-figure__layer-text">x₂</text>
+    <line x1="216" y1="210" x2="236" y2="210" class="revnet-figure__wire" marker-end="url(#revnet-arrow)" />
+    <rect x="236" y="192" width="48" height="36" rx="4" class="revnet-figure__layer revnet-figure__layer--faded" />
+    <text x="260" y="215" text-anchor="middle" class="revnet-figure__layer-text">x₃</text>
+    <line x1="284" y1="210" x2="304" y2="210" class="revnet-figure__wire" marker-end="url(#revnet-arrow)" />
+    <rect x="304" y="192" width="48" height="36" rx="4" class="revnet-figure__layer revnet-figure__layer--out" />
+    <text x="328" y="215" text-anchor="middle" class="revnet-figure__layer-text">y₁,y₂</text>
+    <text x="362" y="208" class="revnet-figure__recompute">← stored</text>
+
+    <!-- Backward pass: text-only, no arc -->
+    <text x="40" y="252" class="revnet-figure__pass-label">backward ←</text>
+    <rect x="100" y="238" width="76" height="24" rx="4" class="revnet-figure__memory revnet-figure__memory--small" />
+    <text x="138" y="254" text-anchor="middle" class="revnet-figure__memory-text">keep y only</text>
+    <text x="222" y="250" class="revnet-figure__recompute">x₁, x₂, x₃ recomputed from y on the fly</text>
+    <text x="222" y="265" class="revnet-figure__recompute">— no storage needed</text>
+    <text x="400" y="256" class="revnet-figure__cost">RAM: low · FLOPs: ↑</text>
+
+    <!-- Bottom note -->
+    <text x="280" y="296" text-anchor="middle" class="revnet-figure__footnote">Saves memory, not watts — the GPU still does more total work</text>
+
+    <defs>
+      <marker id="revnet-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M 0 0 L 8 4 L 0 8 Z" class="revnet-figure__arrow-head" />
+      </marker>
+    </defs>
+  </svg>
+
+  {caption && <figcaption class="revnet-figure__caption">{caption}</figcaption>}
+</figure>

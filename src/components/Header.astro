@@ -3,6 +3,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import IconUnderline from "@/assets/icons/IconUnderline.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import IconArchive from "@/assets/icons/IconArchive.svg";
+import IconLock from "@/assets/icons/IconLock.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
@@ -105,6 +106,26 @@ const isActive = (path: string) => {
           >
             {t.nav.about}
           </a>
+        </li>
+        <li class="col-span-1 flex items-center justify-center">
+          <LinkButton
+            href={getRelativeLocaleUrl(locale, "vault")}
+            class:list={[
+              "focus-outline relative size-8",
+              { "active-nav": isActive("/vault") },
+            ]}
+            title="Vault"
+            aria-label="Vault"
+          >
+            <IconLock class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" />
+            <span class="sr-only">Vault</span>
+            {isActive("/vault") && (
+              <IconUnderline
+                aria-hidden="true"
+                class="absolute bottom-0 w-6 scale-125 max-sm:inset-s-2"
+              />
+            )}
+          </LinkButton>
         </li>
         {
           features.showArchives && (

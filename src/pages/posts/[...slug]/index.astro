@@ -17,13 +17,17 @@ import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import { mdxComponents } from "@/components/mdx";
 import SeriesWidget from "@/components/SeriesWidget.astro";
+import PasswordGate from "@/components/PasswordGate.astro";
 import config from "@/config";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
+  // sortedPosts excludes passwordProtected posts (used for public prev/next navigation)
   const sortedPosts = getSortedPosts(posts);
+  // allBuildable includes passwordProtected posts so their pages are still built
+  const allBuildable = posts.filter(p => !p.data.draft);
 
-  return sortedPosts.map(post => {
+  return allBuildable.map(post => {
     const { prevPost, nextPost } = getAdjacentPosts(post, sortedPosts, posts);
 
     return {
@@ -59,6 +63,7 @@ const {
   timezone,
   tags,
   hideEditPost,
+  passwordProtected,
 } = post.data;
 
 const { Content } = await render(post);
@@ -126,16 +131,31 @@ const ogImage = ogImageUrl
       <SeriesWidget {post} {allPosts} />
     )}
 
-    <article
-      id="article"
-      class:list={[
-        "mt-8 w-full",
-        "app-prose max-w-app",
-        "prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
-      ]}
-    >
-      <Content components={mdxComponents} />
-    </article>
+    {passwordProtected ? (
+      <PasswordGate>
+        <article
+          id="article"
+          class:list={[
+            "mt-8 w-full",
+            "app-prose max-w-app",
+            "prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
+          ]}
+        >
+          <Content components={mdxComponents} />
+        </article>
+      </PasswordGate>
+    ) : (
+      <article
+        id="article"
+        class:list={[
+          "mt-8 w-full",
+          "app-prose max-w-app",
+          "prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
+        ]}
+      >
+        <Content components={mdxComponents} />
+      </article>
+    )}
 
     <hr class="my-8 border-dashed" />
 

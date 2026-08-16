@@ -4,71 +4,103 @@ type Props = {
 };
 
 const {
-  caption = "Energy wasted per erased bit above the physics floor. Today’s chips sit far above Landauer's limit — but that gap is closing.",
+  caption = "Energy wasted per erased bit above the physics floor. Today's chips sit far above Landauer's limit — but that gap is closing.",
 } = Astro.props;
 ---
 
 <figure class="landauer-wall-figure not-prose my-8">
   <svg
-    viewBox="0 0 560 300"
+    viewBox="0 0 560 320"
     role="img"
     aria-labelledby="landauer-wall-title landauer-wall-desc"
     class="landauer-wall-figure__svg"
   >
-    <title id="landauer-wall-title">Approaching Landauer's Wall</title>
+    <title id="landauer-wall-title">How far above Landauer's floor are we?</title>
     <desc id="landauer-wall-desc">
-      A diagram showing today's CMOS chips using far more energy per bit than
-      Landauer's limit, with future chips getting closer to that thermodynamic
-      floor.
+      Vertical bar chart on a log scale showing energy per erased bit for 1980s CMOS,
+      today's GPUs, and a near-the-wall future target, compared to Landauer's thermodynamic floor.
     </desc>
 
-    <text x="280" y="28" text-anchor="middle" class="landauer-wall-figure__title">
-      Approaching Landauer's Wall
+    <!-- Chart title -->
+    <text x="280" y="26" text-anchor="middle" class="landauer-wall-figure__title">
+      How far above the physics floor are we?
     </text>
 
+    <!-- Y-axis label (rotated) -->
     <text
-      x="24"
-      y="150"
+      x="16"
+      y="148"
       text-anchor="middle"
-      transform="rotate(-90 24 150)"
+      transform="rotate(-90 16 148)"
       class="landauer-wall-figure__axis-label"
     >
       Energy per erased bit (log scale)
     </text>
 
-    <line x1="72" y1="52" x2="72" y2="248" class="landauer-wall-figure__axis" />
-    <line x1="72" y1="248" x2="520" y2="248" class="landauer-wall-figure__axis" />
+    <!-- Axes -->
+    <line x1="88" y1="44" x2="88" y2="250" class="landauer-wall-figure__axis" />
+    <line x1="88" y1="250" x2="510" y2="250" class="landauer-wall-figure__axis" />
 
-    <text x="296" y="272" text-anchor="middle" class="landauer-wall-figure__axis-label">
-      Chip generations →
-    </text>
+    <!-- Y-axis ticks: 5 decades over 200px → 40px per decade -->
+    <!-- 10^5: y=50  10^4: y=90  10^3: y=130  10^2: y=170  10^1: y=210  floor: y=250 -->
+    <line x1="83" y1="50"  x2="88" y2="50"  class="landauer-wall-figure__axis" />
+    <text x="80" y="54"  text-anchor="end" class="landauer-wall-figure__axis-label">10⁵×</text>
 
-    <rect x="96" y="68" width="380" height="44" rx="4" class="landauer-wall-figure__bar landauer-wall-figure__bar--today" />
-    <text x="108" y="95" class="landauer-wall-figure__bar-label">Today's CMOS</text>
-    <text x="468" y="95" text-anchor="end" class="landauer-wall-figure__bar-note">~10³–10⁵× above the wall</text>
+    <line x1="83" y1="90"  x2="88" y2="90"  class="landauer-wall-figure__axis" />
+    <text x="80" y="94"  text-anchor="end" class="landauer-wall-figure__axis-label">10⁴×</text>
 
-    <rect x="96" y="124" width="260" height="36" rx="4" class="landauer-wall-figure__bar" />
-    <text x="108" y="147" class="landauer-wall-figure__bar-label">Future chips</text>
-    <text x="348" y="147" text-anchor="end" class="landauer-wall-figure__bar-note">margin shrinking</text>
+    <line x1="83" y1="130" x2="88" y2="130" class="landauer-wall-figure__axis" />
+    <text x="80" y="134" text-anchor="end" class="landauer-wall-figure__axis-label">10³×</text>
 
-    <rect x="96" y="176" width="120" height="32" rx="4" class="landauer-wall-figure__bar landauer-wall-figure__bar--near" />
-    <text x="108" y="197" class="landauer-wall-figure__bar-label">Near the wall</text>
+    <line x1="83" y1="170" x2="88" y2="170" class="landauer-wall-figure__axis" />
+    <text x="80" y="174" text-anchor="end" class="landauer-wall-figure__axis-label">10²×</text>
 
-    <line
-      x1="72"
-      y1="228"
-      x2="520"
-      y2="228"
-      class="landauer-wall-figure__wall"
-    />
-    <text x="96" y="222" class="landauer-wall-figure__wall-label">k_B T ln 2 — the wall (physics floor)</text>
+    <line x1="83" y1="210" x2="88" y2="210" class="landauer-wall-figure__axis" />
+    <text x="80" y="214" text-anchor="end" class="landauer-wall-figure__axis-label">10×</text>
 
+    <!-- Subtle horizontal grid lines -->
+    <line x1="88" y1="50"  x2="510" y2="50"  stroke-dasharray="3,5" class="landauer-wall-figure__grid" />
+    <line x1="88" y1="90"  x2="510" y2="90"  stroke-dasharray="3,5" class="landauer-wall-figure__grid" />
+    <line x1="88" y1="130" x2="510" y2="130" stroke-dasharray="3,5" class="landauer-wall-figure__grid" />
+    <line x1="88" y1="170" x2="510" y2="170" stroke-dasharray="3,5" class="landauer-wall-figure__grid" />
+    <line x1="88" y1="210" x2="510" y2="210" stroke-dasharray="3,5" class="landauer-wall-figure__grid" />
+
+    <!-- Bar 1: 1980s CMOS — ~10^5 above floor -->
+    <rect x="106" y="50" width="96" height="200" rx="4" class="landauer-wall-figure__bar landauer-wall-figure__bar--today" />
+    <text x="154" y="67"  text-anchor="middle" class="landauer-wall-figure__bar-label">~10⁵×</text>
+    <text x="154" y="268" text-anchor="middle" class="landauer-wall-figure__bar-xlabel">1980s</text>
+    <text x="154" y="281" text-anchor="middle" class="landauer-wall-figure__bar-xlabel">CMOS</text>
+
+    <!-- Bar 2: Today's GPU — 10^3–10^5 (shown at ~10^4 midpoint) -->
+    <rect x="232" y="90" width="96" height="160" rx="4" class="landauer-wall-figure__bar" />
+    <text x="280" y="107" text-anchor="middle" class="landauer-wall-figure__bar-label">10³–10⁵×</text>
+    <text x="280" y="268" text-anchor="middle" class="landauer-wall-figure__bar-xlabel">Today's</text>
+    <text x="280" y="281" text-anchor="middle" class="landauer-wall-figure__bar-xlabel">GPU</text>
+
+    <!-- Bar 3: Near the wall (future reversible hardware goal) — ~10x -->
+    <rect x="358" y="210" width="96" height="40" rx="4" class="landauer-wall-figure__bar landauer-wall-figure__bar--near" />
+    <text x="406" y="226" text-anchor="middle" class="landauer-wall-figure__bar-label">~10×</text>
+    <text x="406" y="268" text-anchor="middle" class="landauer-wall-figure__bar-xlabel">Reversible</text>
+    <text x="406" y="281" text-anchor="middle" class="landauer-wall-figure__bar-xlabel">hardware goal</text>
+
+    <!-- "Getting closer" arrow -->
     <path
-      d="M 500 92 L 500 210"
+      d="M 490 60 L 490 232"
       class="landauer-wall-figure__arrow"
       marker-end="url(#landauer-wall-arrowhead)"
     />
-    <text x="512" y="156" class="landauer-wall-figure__arrow-label">getting closer</text>
+    <text x="502" y="130" class="landauer-wall-figure__arrow-label">getting</text>
+    <text x="502" y="144" class="landauer-wall-figure__arrow-label">closer</text>
+
+    <!-- Landauer floor line -->
+    <line
+      x1="88"
+      y1="250"
+      x2="510"
+      y2="250"
+      class="landauer-wall-figure__wall"
+    />
+    <text x="96" y="300" class="landauer-wall-figure__wall-label">k_B T ln 2 — the physics floor (Landauer's limit)</text>
 
     <defs>
       <marker
